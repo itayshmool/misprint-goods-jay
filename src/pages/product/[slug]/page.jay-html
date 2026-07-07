@@ -9,18 +9,18 @@
             plugin="@jay-framework/wix-stores"
             contract="category-products"
     ></script>
-    <title>{productPage.productName} | Onsko</title>
-    <meta name="description" content="Shop {productPage.productName} at Onsko. Clean beauty products for everyone.">
+    <title>{productPage.productName} | Misprint Goods</title>
+    <meta name="description" content="{productPage.productName} — an honest second from Misprint Goods. One documented flaw, one honest discount. 100% functional, hand inspected.">
     <script type="application/jay-headfull" src="../../../components/site-header/site-header" names="SiteHeader" contract="../../../components/site-header/site-header.jay-contract"></script>
     <script type="application/jay-headfull" src="../../../components/site-footer/site-footer" names="SiteFooter" contract="../../../components/site-footer/site-footer.jay-contract"></script>
     <script type="application/jay-data">
       data:
     </script>
-    <link rel="stylesheet" href="../../../styles/onsko-theme.css" />
+    <link rel="stylesheet" href="../../../styles/misprint-theme.css" />
     <style>
       /* =====================================================
-         ONSKO PRODUCT DETAIL PAGE - TWO COLUMN LAYOUT
-         Gallery left (~55%), details right (~45%)
+         MISPRINT GOODS PRODUCT DETAIL — SPECIMEN LAYOUT
+         Specimen imaging left (~55%), wall card right (~45%)
          ===================================================== */
 
       .product-detail-page {
@@ -30,8 +30,53 @@
       .product-container {
         max-width: var(--container-max);
         margin: 0 auto;
-        padding: 120px var(--page-padding) 0;
+        padding: 56px var(--page-padding) 0;
       }
+
+      /* Breadcrumb / inventory line */
+      .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--text-muted);
+        margin-bottom: 28px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+      .breadcrumb a:hover { color: var(--accent); }
+      .breadcrumb .sep { width: 20px; height: 1px; background: var(--border); }
+
+      /* Editorial framing blocks */
+      .product-tagline {
+        font-size: 17px;
+        font-style: italic;
+        color: var(--text-secondary);
+        margin-bottom: 20px;
+      }
+      .condition-report {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+      .condition-report .eyebrow {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .condition-report p { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+      .certified {
+        margin-bottom: 32px;
+        background: var(--accent);
+        color: #fff;
+        padding: 28px;
+      }
+      .certified .mark { font-family: var(--font-display); font-size: 40px; line-height: 1; }
+      .certified h3 { font-family: var(--font-display); font-size: 24px; font-weight: 900; margin: 12px 0 8px; letter-spacing: -0.01em; }
+      .certified p { font-size: 14px; line-height: 1.6; opacity: 0.9; }
 
       /* Two Column Layout */
       .product-layout {
@@ -48,16 +93,41 @@
       }
 
       .product-main-image {
-        aspect-ratio: 1;
+        position: relative;
+        aspect-ratio: 4 / 5;
         overflow: hidden;
         background: var(--bg-product-image);
-        border-radius: var(--radius-xl);
+        border: 1px solid var(--border);
+        border-radius: 0;
       }
 
       .product-main-image img {
         width: 100%;
         height: 100%;
         object-fit: cover;
+      }
+
+      /* Hand-drawn curator's circle ringing the flaw */
+      .curator-svg {
+        position: absolute;
+        top: 22%;
+        right: 12%;
+        width: 34%;
+        height: 30%;
+        pointer-events: none;
+      }
+      .curator-svg ellipse {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 1.1;
+        vector-effect: non-scaling-stroke;
+        stroke-dasharray: 300;
+        stroke-dashoffset: 300;
+        animation: curator-draw 1.6s ease-out 0.4s forwards;
+      }
+      @keyframes curator-draw { to { stroke-dashoffset: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .curator-svg ellipse { stroke-dashoffset: 0; animation: none; }
       }
 
       /* Details */
@@ -204,8 +274,8 @@
       }
 
       .related-section .product-card-image {
-        aspect-ratio: 4 / 5;
-        border-radius: 20px;
+        aspect-ratio: 3 / 4;
+        border-radius: 0;
       }
 
       .related-section .product-card-content {
@@ -215,17 +285,19 @@
 
       .best-seller-badge {
         position: absolute;
-        top: 14px;
-        left: 14px;
+        top: 12px;
+        left: 12px;
         z-index: 2;
-        background: #bdd8f1;
-        color: var(--text-primary);
-        font-family: poppins-extralight, poppins, sans-serif;
-        font-size: 12px;
-        font-weight: 400;
-        padding: 3px 10px;
-        border-radius: 2px;
-        letter-spacing: 0.02em;
+        background: var(--bg-card);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        font-family: var(--font-primary);
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 0;
+        letter-spacing: 0.1em;
       }
 
       /* Responsive */
@@ -258,21 +330,37 @@
 
       <!-- Product Detail -->
       <div class="product-container">
+        <!-- Breadcrumb / inventory line -->
+        <div class="breadcrumb">
+          <a href="/products">The Gallery</a>
+          <span class="sep" aria-hidden="true"></span>
+          <span>Specimen</span>
+        </div>
+
         <div class="product-layout">
-          <!-- Gallery (left ~55%) -->
+          <!-- Specimen imaging (left ~55%) -->
           <div class="product-gallery">
             <div class="product-main-image">
-              <img src="{productPage.mediaGallery.selectedMedia.url}/v1/fill/w_800,h_800/file.webp" srcset="{productPage.mediaGallery.selectedMedia.url}/v1/fill/w_400%2Ch_400/file.webp 400w, {productPage.mediaGallery.selectedMedia.url}/v1/fill/w_600%2Ch_600/file.webp 600w, {productPage.mediaGallery.selectedMedia.url}/v1/fill/w_800%2Ch_800/file.webp 800w" sizes="(max-width: 768px) 100vw, 50vw" alt="{productPage.productName}" loading="eager" fetchpriority="high" width="800" height="800" />
+              <img src="{productPage.mediaGallery.selectedMedia.url}/v1/fill/w_800,h_1000/file.webp" srcset="{productPage.mediaGallery.selectedMedia.url}/v1/fill/w_400%2Ch_500/file.webp 400w, {productPage.mediaGallery.selectedMedia.url}/v1/fill/w_600%2Ch_750/file.webp 600w, {productPage.mediaGallery.selectedMedia.url}/v1/fill/w_800%2Ch_1000/file.webp 800w" sizes="(max-width: 768px) 100vw, 50vw" alt="{productPage.productName}" loading="eager" fetchpriority="high" width="800" height="1000" />
+              <svg class="curator-svg" viewBox="0 0 100 100" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <ellipse cx="50" cy="50" rx="43" ry="37"></ellipse>
+              </svg>
             </div>
           </div>
 
-          <!-- Details (right ~45%) -->
+          <!-- Wall card (right ~45%) -->
           <div class="product-details">
             <h1>{productPage.productName}</h1>
+            <p class="product-tagline">An honest second. One documented flaw, priced accordingly.</p>
 
             <div class="product-pricing">
               <span class="current-price">{productPage.price}</span>
               <span class="strikethrough-price" if="productPage.strikethroughPrice">{productPage.strikethroughPrice}</span>
+            </div>
+
+            <div class="condition-report">
+              <p class="eyebrow">Condition Report</p>
+              <p>Structurally sound and fully functional. The documented flaw is the only thing that separates this piece from its flawless twin — everything it is meant to do, it does.</p>
             </div>
 
             <div class="product-description">{productPage.description}</div>
@@ -354,8 +442,15 @@
 
             <!-- Action Buttons -->
             <div class="product-actions">
-              <button class="btn btn-primary" ref="productPage.addToCartButton" aria-label="Add to cart">add to cart</button>
-              <button class="btn btn-secondary" ref="productPage.buyNowButton" aria-label="Buy now">buy now</button>
+              <button class="btn btn-primary" ref="productPage.addToCartButton" aria-label="Add to cart">Add specimen to cart</button>
+              <button class="btn btn-secondary" ref="productPage.buyNowButton" aria-label="Buy now">Buy it now</button>
+            </div>
+
+            <!-- Certified Unique -->
+            <div class="certified">
+              <span class="mark" aria-hidden="true">&#10003;</span>
+              <h3>Certified Unique</h3>
+              <p>One flaw, one owner. Each specimen is documented and sold exactly once — when it's gone, that particular imperfection is gone with it.</p>
             </div>
 
             <!-- Info Sections Accordion -->
@@ -375,11 +470,11 @@
       <!-- Related Products -->
       <jay:category-products productId="{productPage._id}" categorySlug="best-sellers" limit="4">
         <section class="related-section" if="hasProducts">
-          <h2 class="section-title">best sellers</h2>
+          <h2 class="section-title">More from the archive</h2>
           <div class="related-grid">
             <a href="{productUrl}" class="product-card" forEach="products" trackBy="_id" ref="products.productLink">
               <div class="product-card-image">
-                <span class="best-seller-badge">best seller</span>
+                <span class="best-seller-badge">Second</span>
                 <img src="{thumbnail.url}/v1/fill/w_600,h_600/file.webp" srcset="{thumbnail.url}/v1/fill/w_300%2Ch_300/file.webp 300w, {thumbnail.url}/v1/fill/w_400%2Ch_400/file.webp 400w, {thumbnail.url}/v1/fill/w_600%2Ch_600/file.webp 600w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 25vw" alt="{thumbnail.altText}" loading="lazy" width="600" height="600" />
               </div>
               <div class="product-card-content">

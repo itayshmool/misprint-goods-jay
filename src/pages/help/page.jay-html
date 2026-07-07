@@ -1,0 +1,157 @@
+<html>
+  <head>
+    <title>Help | Misprint Goods</title>
+    <meta name="description" content="Questions about factory seconds, flaws, shipping and returns — answered. How Misprint Goods documents and grades every specimen.">
+    <script type="application/jay-headfull" src="../../components/site-header/site-header" names="SiteHeader" contract="../../components/site-header/site-header.jay-contract"></script>
+    <script type="application/jay-headfull" src="../../components/site-footer/site-footer" names="SiteFooter" contract="../../components/site-footer/site-footer.jay-contract"></script>
+    <script type="application/jay-data">
+      data:
+    </script>
+    <link rel="stylesheet" href="../../styles/misprint-theme.css" />
+    <style>
+      .help-page { min-height: 100vh; }
+
+      .help-hero {
+        position: relative;
+        max-width: var(--container-max);
+        margin: 0 auto;
+        padding: 72px var(--page-padding) 0;
+      }
+      .help-hero .eyebrow {
+        font-family: var(--font-primary);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--accent);
+      }
+      .help-hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(36px, 6vw, 68px);
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        margin: 20px 0;
+      }
+      .help-hero p { font-size: clamp(16px, 2vw, 20px); line-height: 1.6; color: var(--text-secondary); max-width: 60ch; }
+      .help-hero .editorial-rule { width: 100%; margin-top: 40px; }
+
+      .help-layout {
+        max-width: var(--container-max);
+        margin: 0 auto;
+        padding: 56px var(--page-padding) 96px;
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 64px;
+        align-items: start;
+      }
+
+      .faq-group { border-top: 1px solid var(--text-primary); }
+      .faq {
+        border-bottom: 1px solid var(--border);
+      }
+      .faq summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        padding: 22px 0;
+        font-family: var(--font-display);
+        font-size: 19px;
+        font-weight: 900;
+        letter-spacing: -0.01em;
+        color: var(--text-primary);
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary .plus { font-family: var(--font-primary); font-size: 22px; color: var(--accent); line-height: 1; flex-shrink: 0; }
+      .faq[open] summary .plus { transform: rotate(45deg); }
+      .faq summary .plus { transition: transform 0.2s ease; }
+      .faq-body { padding: 0 0 22px; font-size: 15px; line-height: 1.7; color: var(--text-secondary); max-width: 60ch; }
+
+      .help-aside {
+        position: sticky;
+        top: 96px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        padding: 28px;
+      }
+      .help-aside .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); }
+      .help-aside h2 { font-family: var(--font-display); font-size: 24px; font-weight: 900; letter-spacing: -0.01em; margin: 10px 0 16px; }
+      .help-aside p { font-size: 14px; line-height: 1.6; color: var(--text-secondary); margin-bottom: 16px; }
+      .help-contact-line { display: flex; flex-direction: column; gap: 4px; margin-bottom: 20px; }
+      .help-contact-line .k { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+      .help-contact-line .v { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+
+      @media (max-width: 900px) {
+        .help-layout { grid-template-columns: 1fr; gap: 40px; }
+        .help-aside { position: static; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="help-page">
+      <jay:SiteHeader />
+
+      <section class="help-hero">
+        <span class="reg-mark" style="top:56px;left:0;" aria-hidden="true"></span>
+        <span class="reg-mark" style="top:56px;right:0;" aria-hidden="true"></span>
+        <p class="eyebrow">Help · The Curator's Desk</p>
+        <h1>Questions, answered honestly.</h1>
+        <p>Everything you might want to know about buying a documented factory second — the flaws, the grades, shipping, and returns.</p>
+        <hr class="editorial-rule" />
+      </section>
+
+      <div class="help-layout">
+        <div class="faq-group">
+          <details class="faq" open>
+            <summary>What exactly is a "second"? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">A factory second is a piece that left a real workshop with one visible flaw — a drifted glaze, an off-centre stamp, an air bubble. It failed a cosmetic inspection but is 100% functional. We rescue it, document the flaw, and discount the price to match.</div>
+          </details>
+          <details class="faq">
+            <summary>Are the flaws going to be a problem? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">No. Every specimen is hand inspected and structurally sound. The flaw is cosmetic and clearly photographed and described on each product page, so there are no surprises — you're buying the exact piece you see.</div>
+          </details>
+          <details class="faq">
+            <summary>What do the flaw grades mean? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><strong>Barely noticeable</strong> — you'll have to look for it. <strong>Cosmetic</strong> — visible on inspection, purely surface. <strong>Loud and proud</strong> — the flaw is the character of the piece, and priced accordingly.</div>
+          </details>
+          <details class="faq">
+            <summary>Is each item one of a kind? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Yes. One flaw, one owner. Each specimen is catalogued and sold exactly once. When it's gone, that particular imperfection is gone with it.</div>
+          </details>
+          <details class="faq">
+            <summary>How does shipping work? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">We ship across Europe from Amsterdam. Free standard shipping on orders over €75. Full details on the <a href="/shipping-policy">Shipping Policy</a> page.</div>
+          </details>
+          <details class="faq">
+            <summary>Can I return a second? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">If a piece arrives with a flaw we didn't document, or is damaged in transit, we'll make it right. See the <a href="/refund-policy">Refund Policy</a> for the full terms.</div>
+          </details>
+        </div>
+
+        <aside class="help-aside">
+          <span class="eyebrow">Still stuck?</span>
+          <h2>Talk to the curator.</h2>
+          <p>Can't find your answer? We read every message and reply within one working day.</p>
+          <div class="help-contact-line">
+            <span class="k">Email</span>
+            <span class="v">hello@misprintgoods.com</span>
+          </div>
+          <div class="help-contact-line">
+            <span class="k">Phone</span>
+            <span class="v">+31 20 123 4567</span>
+          </div>
+          <div class="help-contact-line">
+            <span class="k">Studio</span>
+            <span class="v">Prinsengracht 263, 1016 GV Amsterdam</span>
+          </div>
+          <a href="/products" class="btn btn-primary btn-block">Browse the archive</a>
+        </aside>
+      </div>
+
+      <jay:SiteFooter />
+    </main>
+  </body>
+</html>

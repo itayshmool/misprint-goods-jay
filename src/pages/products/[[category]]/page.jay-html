@@ -5,27 +5,61 @@
             contract="product-search"
             key="productSearch"
     ></script>
-    <title>{productSearch.categoryHeader.name} | Onsko</title>
+    <title>{productSearch.categoryHeader.name} | Misprint Goods</title>
     <meta name="description" content="{productSearch.categoryHeader.description}">
     <script type="application/jay-headfull" src="../../../components/site-header/site-header" names="SiteHeader" contract="../../../components/site-header/site-header.jay-contract"></script>
     <script type="application/jay-headfull" src="../../../components/site-footer/site-footer" names="SiteFooter" contract="../../../components/site-footer/site-footer.jay-contract"></script>
     <script type="application/jay-data">
       data:
     </script>
-    <link rel="stylesheet" href="../../../styles/onsko-theme.css" />
+    <link rel="stylesheet" href="../../../styles/misprint-theme.css" />
     <style>
       /* =====================================================
-         ONSKO PRODUCTS PAGE - SIDEBAR + GRID (DESKTOP)
-         FILTER POPOVER (MOBILE < 1000px)
+         MISPRINT GOODS — THE GALLERY OF IMPERFECTION
+         Masthead + sidebar + specimen grid (desktop)
+         Filter popover (mobile < 1000px)
          ===================================================== */
 
       .shop-page {
         min-height: 100vh;
       }
 
+      /* Masthead — archival registration marks frame the title */
+      .shop-masthead {
+        position: relative;
+        max-width: var(--container-max);
+        margin: 0 auto;
+        padding: 72px var(--page-padding) 0;
+      }
+      .shop-masthead .eyebrow {
+        font-family: var(--font-primary);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--accent);
+      }
+      .shop-masthead h1 {
+        font-family: var(--font-display);
+        font-size: clamp(36px, 6vw, 68px);
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        margin: 16px 0;
+      }
+      .shop-masthead p {
+        font-size: clamp(16px, 2vw, 20px);
+        line-height: 1.6;
+        color: var(--text-secondary);
+        max-width: 60ch;
+      }
+      .shop-masthead .editorial-rule { width: 100%; margin-top: 40px; }
+
       /* Shop Layout — sidebar left + grid right on desktop */
       .shop-layout {
-        padding: 170px var(--page-padding) 80px;
+        max-width: var(--container-max);
+        margin: 0 auto;
+        padding: 40px var(--page-padding) 80px;
         display: grid;
         grid-template-columns: 240px 1fr;
         gap: 48px;
@@ -34,7 +68,7 @@
       /* Sidebar — visible on desktop */
       .shop-sidebar {
         position: sticky;
-        top: 80px;
+        top: 96px;
         align-self: start;
       }
 
@@ -43,7 +77,7 @@
       }
 
       .sidebar-section-title {
-        font-family: 'Poppins', sans-serif;
+        font-family: var(--font-primary);
         font-size: 20px;
         font-weight: 700;
         color: var(--text-primary);
@@ -62,7 +96,7 @@
       }
 
       .filter-toggle-btn {
-        font-family: 'Poppins', sans-serif;
+        font-family: var(--font-primary);
         font-size: 16px;
         font-weight: 500;
         color: var(--text-primary);
@@ -119,7 +153,7 @@
       }
 
       .filter-popover-title {
-        font-family: 'Poppins', sans-serif;
+        font-family: var(--font-primary);
         font-size: 24px;
         font-weight: 600;
         color: var(--text-primary);
@@ -155,7 +189,7 @@
       }
 
       .filter-section-title {
-        font-family: 'Poppins', sans-serif;
+        font-family: var(--font-primary);
         font-size: 20px;
         font-weight: 700;
         color: var(--text-primary);
@@ -175,7 +209,7 @@
       .category-list a {
         display: block;
         padding: 3px 0;
-        font-family: 'Poppins', sans-serif;
+        font-family: var(--font-primary);
         font-size: 16px;
         color: var(--text-secondary);
         text-decoration: none;
@@ -202,7 +236,7 @@
       }
 
       .price-filter-label {
-        font-family: 'Poppins', sans-serif;
+        font-family: var(--font-primary);
         font-size: 16px;
         color: var(--text-primary);
       }
@@ -302,7 +336,7 @@
       .price-slider-values {
         display: flex;
         justify-content: space-between;
-        font-family: 'Poppins', sans-serif;
+        font-family: var(--font-primary);
         font-size: 14px;
         color: var(--text-secondary);
         margin-top: 2px;
@@ -339,20 +373,22 @@
       }
 
       .products-grid .product-card .product-card-image {
-        aspect-ratio: 2 / 3;
-        border-radius: 20px;
+        aspect-ratio: 3 / 4;
+        border-radius: 0;
         overflow: hidden;
       }
 
       .products-grid .product-card .ribbon {
-        background: #bdd8f1;
-        color: var(--text-primary);
-        font-family: poppins-extralight, poppins, sans-serif;
-        font-size: 12px;
-        font-weight: 400;
-        padding: 3px 10px;
-        border-radius: 2px;
-        letter-spacing: 0.02em;
+        background: var(--bg-card);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        font-family: var(--font-primary);
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 0;
+        letter-spacing: 0.1em;
       }
 
       .products-grid .product-card-content {
@@ -398,9 +434,10 @@
       @media (max-width: 1000px) {
         .shop-layout {
           grid-template-columns: 1fr;
-          padding-top: 120px;
+          padding-top: 24px;
           gap: 0;
         }
+        .shop-masthead { padding-top: 40px; }
 
         .shop-sidebar {
           display: none;
@@ -427,6 +464,16 @@
       <!-- Site Header -->
       <jay:SiteHeader />
 
+      <!-- Masthead -->
+      <section class="shop-masthead">
+        <span class="reg-mark" style="top:56px;left:0;" aria-hidden="true"></span>
+        <span class="reg-mark" style="top:56px;right:0;" aria-hidden="true"></span>
+        <p class="eyebrow">The Archive · Factory Seconds</p>
+        <h1>{productSearch.categoryHeader.name}</h1>
+        <p>{productSearch.categoryHeader.description}</p>
+        <hr class="editorial-rule" />
+      </section>
+
       <!-- Loading Overlay -->
       <div class="loading-overlay" if="productSearch.isSearching">
         <div class="loading-spinner"></div>
@@ -443,9 +490,9 @@
         <div class="filter-popover-body">
           <!-- Browse by Category -->
           <div class="filter-section">
-            <h2 class="filter-section-title">browse by</h2>
+            <h2 class="filter-section-title">Category</h2>
             <div class="category-list">
-              <a href="/products">all products</a>
+              <a href="/products">All Specimens</a>
               <a href="{categoryUrl}" class="{isSelected ? active}" forEach="productSearch.filters.categoryFilter.categories" trackBy="categoryId">
                 {categoryName}
               </a>
@@ -454,10 +501,10 @@
 
           <!-- Filter by Price -->
           <div class="filter-section">
-            <h2 class="filter-section-title">filter by</h2>
+            <h2 class="filter-section-title">Price</h2>
             <details class="price-filter-details" open>
               <summary class="price-filter-header">
-                <span class="price-filter-label">Price</span>
+                <span class="price-filter-label">Range</span>
                 <span class="price-filter-toggle"></span>
               </summary>
               <div class="price-slider-track">
@@ -493,9 +540,9 @@
         <aside class="shop-sidebar" aria-label="Product filters">
           <!-- Browse by Category -->
           <div class="sidebar-section">
-            <h2 class="sidebar-section-title">browse by</h2>
+            <h2 class="sidebar-section-title">Category</h2>
             <div class="category-list">
-              <a href="/products">all products</a>
+              <a href="/products">All Specimens</a>
               <a href="{categoryUrl}" class="{isSelected ? active}" forEach="productSearch.filters.categoryFilter.categories" trackBy="categoryId">
                 {categoryName}
               </a>
@@ -504,10 +551,10 @@
 
           <!-- Filter by Price -->
           <div class="sidebar-section">
-            <h2 class="sidebar-section-title">filter by</h2>
+            <h2 class="sidebar-section-title">Price</h2>
             <details class="price-filter-details" open>
               <summary class="price-filter-header">
-                <span class="price-filter-label">Price</span>
+                <span class="price-filter-label">Range</span>
                 <span class="price-filter-toggle"></span>
               </summary>
               <div class="price-slider-track">
@@ -545,8 +592,8 @@
         <section class="shop-results">
           <!-- Empty State -->
           <div class="empty-state" if="!productSearch.hasResults">
-            <div class="empty-state-icon">✻</div>
-            <h2 class="empty-state-title">no products found</h2>
+            <div class="empty-state-icon">⊕</div>
+            <h2 class="empty-state-title">The archive is empty just now</h2>
             <p class="empty-state-message">{productSearch.emptyStateMessage}</p>
           </div>
 
@@ -574,7 +621,7 @@
                 <div class="product-card-price">
                   <span class="current-price">{price}</span>
                   <span class="original-price" if="hasDiscount">{strikethroughPrice}</span>
-                  <span class="badge badge-error" if="hasDiscount">sale</span>
+                  <span class="badge badge-accent" if="hasDiscount">discounted</span>
                 </div>
               </div>
             </article>
@@ -583,17 +630,17 @@
           <!-- Load More -->
           <div class="load-more-section" if="productSearch.hasResults">
             <span class="load-more-info">
-              {productSearch.loadedCount} of {productSearch.totalCount} products
+              {productSearch.loadedCount} of {productSearch.totalCount} specimens on record
             </span>
             <button
               class="btn btn-secondary"
               ref="productSearch.loadMoreButton"
               if="productSearch.hasMore && !productSearch.isSearching"
             >
-              load more
+              More specimens
             </button>
             <span class="load-more-info" if="!productSearch.hasMore && productSearch.totalCount > 0">
-              all products shown
+              The full archive, on record
             </span>
           </div>
         </section>

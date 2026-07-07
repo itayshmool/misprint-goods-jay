@@ -1,11 +1,11 @@
 <html>
   <head>
-    <title>Signing in... | Onsko</title>
+    <title>Signing in... | Misprint Goods</title>
     <script type="application/jay-headless" plugin="@jay-framework/wix-members" contract="auth-callback"></script>
     <script type="application/jay-data">
       data:
     </script>
-    <link rel="stylesheet" href="../../../styles/onsko-theme.css" />
+    <link rel="stylesheet" href="../../../styles/misprint-theme.css" />
     <style>
       body {
         background: var(--bg-primary);
@@ -25,15 +25,15 @@
       }
 
       .auth-callback-content h1 {
-        font-family: 'Poppins', sans-serif;
+        font-family: var(--font-display);
         font-size: 24px;
         font-weight: 600;
-        color: #2D5143;
+        color: var(--text-primary);
         margin-bottom: 12px;
       }
 
       .auth-callback-content p {
-        font-family: 'Poppins', sans-serif;
+        font-family: var(--font-primary);
         font-size: 16px;
         color: var(--text-secondary);
       }

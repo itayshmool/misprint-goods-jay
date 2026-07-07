@@ -2,8 +2,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Cart | Onsko</title>
-    <meta name="description" content="Review your cart and checkout at Onsko.">
+    <title>Your Seconds | Misprint Goods</title>
+    <meta name="description" content="Review your claimed factory-seconds before we archive them under your name.">
     <script type="application/jay-headless"
             plugin="@jay-framework/wix-cart"
             contract="cart-page"
@@ -14,10 +14,10 @@
     <script type="application/jay-data">
       data:
     </script>
-    <link rel="stylesheet" href="../../styles/onsko-theme.css">
+    <link rel="stylesheet" href="../../styles/misprint-theme.css">
     <style>
         /* =====================================================
-           ONSKO CART PAGE - CENTERED COLUMN + FLOATING SUMMARY
+           MISPRINT GOODS CART — CENTERED COLUMN + SUMMARY BAR
            ===================================================== */
 
         .cart-page {
@@ -27,7 +27,7 @@
         /* Cart Header Section */
         .cart-hero {
             text-align: center;
-            padding: 120px var(--page-padding) 36px;
+            padding: 64px var(--page-padding) 40px;
             border-bottom: 1px solid var(--border);
             background: var(--bg-secondary);
         }
@@ -155,7 +155,7 @@
 
         .cart-item-discount {
             font-size: 12px;
-            color: var(--success);
+            color: var(--accent);
             font-weight: 600;
         }
 
@@ -218,7 +218,7 @@
         }
 
         .summary-item.discount .value {
-            color: var(--success);
+            color: var(--accent);
         }
 
         .summary-checkout {
@@ -251,17 +251,18 @@
             align-items: center;
             gap: 8px;
             padding: 6px 12px;
-            background: var(--success-bg);
-            border-radius: var(--radius-md);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 0;
             font-size: 13px;
-            color: var(--success);
+            color: var(--text-primary);
             font-weight: 600;
         }
 
         .coupon-remove {
             background: none;
             border: none;
-            color: var(--success);
+            color: var(--accent);
             cursor: pointer;
             font-size: 16px;
             opacity: 0.7;
@@ -388,14 +389,14 @@
 
         <!-- Cart Header -->
         <section class="cart-hero">
-            <h1 class="page-title">your cart</h1>
-            <p class="item-count" if="cartPage.summary.itemCount >= 0">{cartPage.summary.itemCount} items</p>
+            <h1 class="page-title">Your Seconds</h1>
+            <p class="item-count" if="cartPage.summary.itemCount >= 0">{cartPage.summary.itemCount} specimens claimed</p>
             <div class="cart-hero-actions">
                 <a href="/products" ref="cartPage.continueShoppingLink" class="btn btn-ghost">
-                    continue shopping
+                    Continue browsing
                 </a>
                 <button ref="cartPage.clearCartButton" class="btn btn-ghost">
-                    clear cart
+                    Clear the ledger
                 </button>
             </div>
         </section>
@@ -403,15 +404,15 @@
         <!-- Loading State -->
         <div class="cart-loading-view" if="cartPage.isLoading">
             <div class="loading-spinner-large"></div>
-            <p style="color: var(--text-secondary);">loading your cart...</p>
+            <p style="color: var(--text-secondary);">Retrieving your specimens...</p>
         </div>
 
         <!-- Empty State -->
         <div class="empty-cart-view" if="cartPage.isEmpty && !cartPage.isLoading">
-            <div class="empty-icon">🛒</div>
-            <h2 class="empty-title">your cart is empty</h2>
+            <div class="empty-icon">⊕</div>
+            <h2 class="empty-title">Nothing claimed yet</h2>
             <a href="/products" ref="cartPage.emptyCartLink" class="btn btn-primary btn-lg">
-                start shopping
+                Browse the archive
             </a>
         </div>
 
@@ -494,8 +495,8 @@
                     </div>
                     <div class="summary-checkout">
                         <button class="btn btn-primary btn-lg" ref="cartPage.checkoutButton">
-                            <span if="!cartPage.isCheckingOut">checkout</span>
-                            <span if="cartPage.isCheckingOut">processing...</span>
+                            <span if="!cartPage.isCheckingOut">Checkout</span>
+                            <span if="cartPage.isCheckingOut">Processing...</span>
                         </button>
                     </div>
                 </div>

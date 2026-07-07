@@ -1,15 +1,10 @@
-# Jay Wix Onsko Store Template
+# Misprint Goods — Jay Wix Store
 
-A Wix Stores template using the [Jay Framework](https://github.com/jay-framework/jay) and Wix Headless. Features animated homepage, product listing, product detail pages, and a shopping cart.
+An editorial gallery-shop for **factory seconds**, built on the [Jay Framework](https://github.com/jay-framework/jay) and Wix Headless. Every piece is catalogued like a museum specimen: one documented flaw, one honest discount. Features a single-specimen homepage, "Gallery of Imperfection" listing, specimen detail pages with a hand-drawn curator's circle, and a shopping cart.
 
-**Live demo:** [jay-onsko-52654f57-yoav68.wix-site-host.com](https://jay-onsko-52654f57-yoav68.wix-site-host.com)
+> Re-skin of the [onsko-shop-template](https://github.com/jay-framework/onsko-shop-template) — the Jay data wiring (contracts, plugins, routing) is unchanged; the design system, copy, and page composition are Misprint Goods.
 
-<p>
-  <img src="docs/homepage.png" alt="Homepage" width="400"/>
-  <img src="docs/product%20gallery.png" alt="Product Gallery" width="400"/>
-  <img src="docs/product%20page.png" alt="Product page" width="400"/>
-  <img src="docs/cart.png" alt="Cart" width="400"/>
-</p>
+**Design language:** warm-paper (`#F6F4EF`) background against stark-white surfaces with 1px `rule` outlines, sharp 0px corners everywhere, misprint-orange (`#B45309`) reserved for annotations and the flaw underline, Fraunces Black for display + prices, Spline Sans for body/metadata. See `DESIGN.md`.
 
 ## Prerequisites
 
@@ -159,17 +154,24 @@ const handler = createJayFetchHandler({
 
 ```
 src/
+├── components/
+│   ├── site-header/                     # Shared header (cart + login indicators)
+│   └── site-footer/                     # Shared footer
 ├── pages/
-│   ├── page.jay-html                    # Homepage
-│   ├── products/
-│   │   ├── page.jay-html                # Product listing
-│   │   ├── [slug]/page.jay-html         # Product detail (dynamic)
-│   │   └── ceramic-flower-vase/         # Product detail (static override)
-│   │       └── page.jay-html
-│   └── cart/
-│       └── page.jay-html                # Shopping cart
+│   ├── page.jay-html                    # Homepage (single-specimen spotlight)
+│   ├── products/[[category]]/
+│   │   └── page.jay-html                # The Gallery of Imperfection (listing + filters)
+│   ├── product/[slug]/
+│   │   └── page.jay-html                # Specimen detail (dynamic)
+│   ├── cart/
+│   │   └── page.jay-html                # Your Seconds (cart)
+│   ├── about/page.jay-html              # Why Seconds (manifesto)
+│   ├── help/page.jay-html               # Help / FAQ
+│   ├── auth/callback/page.jay-html      # Wix members login callback
+│   └── privacy-policy/, refund-policy/, shipping-policy/,
+│       terms-and-conditions/, accessibility/   # Legal pages
 └── styles/
-    └── atelier-theme.css                # Theme styles
+    └── misprint-theme.css               # Misprint Goods design system
 ```
 
 Pages use `.jay-html` templates with headless component bindings — no JavaScript needed for data fetching, SSR, or client hydration. The framework handles all of that through contracts and plugins.

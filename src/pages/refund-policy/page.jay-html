@@ -1,13 +1,13 @@
 <html>
   <head>
-    <title>Refund Policy | Onsko</title>
-    <meta name="description" content="Refund Policy for Onsko beauty store.">
+    <title>Refund Policy | Misprint Goods</title>
+    <meta name="description" content="Refund Policy for Misprint Goods, factory seconds from Amsterdam.">
     <script type="application/jay-headfull" src="../../components/site-header/site-header" names="SiteHeader" contract="../../components/site-header/site-header.jay-contract"></script>
     <script type="application/jay-headfull" src="../../components/site-footer/site-footer" names="SiteFooter" contract="../../components/site-footer/site-footer.jay-contract"></script>
     <script type="application/jay-data">
       data:
     </script>
-    <link rel="stylesheet" href="../../styles/onsko-theme.css" />
+    <link rel="stylesheet" href="../../styles/misprint-theme.css" />
   </head>
   <body>
     <main class="policy-page-wrapper">

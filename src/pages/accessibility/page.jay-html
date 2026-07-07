@@ -1,13 +1,13 @@
 <html>
   <head>
-    <title>Accessibility Statement | Onsko</title>
-    <meta name="description" content="Accessibility Statement for Onsko beauty store.">
+    <title>Accessibility Statement | Misprint Goods</title>
+    <meta name="description" content="Accessibility Statement for Misprint Goods, factory seconds from Amsterdam.">
     <script type="application/jay-headfull" src="../../components/site-header/site-header" names="SiteHeader" contract="../../components/site-header/site-header.jay-contract"></script>
     <script type="application/jay-headfull" src="../../components/site-footer/site-footer" names="SiteFooter" contract="../../components/site-footer/site-footer.jay-contract"></script>
     <script type="application/jay-data">
       data:
     </script>
-    <link rel="stylesheet" href="../../styles/onsko-theme.css" />
+    <link rel="stylesheet" href="../../styles/misprint-theme.css" />
   </head>
   <body>
     <main class="policy-page-wrapper">
@@ -40,7 +40,7 @@
         <div class="policy-section">
           <h2 class="policy-heading">Contact Us</h2>
           <div class="policy-body">
-            <p>If you encounter any accessibility issues or have suggestions for improvement, please contact us at info@mysite.com or call 123-456-7890. We take all feedback seriously and will make every effort to accommodate your needs.</p>
+            <p>If you encounter any accessibility issues or have suggestions for improvement, please contact us at hello@misprintgoods.com or call +31 20 123 4567. We take all feedback seriously and will make every effort to accommodate your needs.</p>
           </div>
         </div>
       </div>
